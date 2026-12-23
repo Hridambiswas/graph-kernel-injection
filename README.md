@@ -1,26 +1,16 @@
-# Automated Graph-Level Kernel Injection for Long-Context LLMs
+# graph-kernel-injection
+
+Speeds up attention in long-context language models without touching the model code. A PyTorch FX pass finds attention in a traced graph and swaps in a hand-written Triton kernel that only reads the blocks it needs, following the StreamingLLM pattern (a few fixed "sink" tokens plus a sliding window).
 
 ## Status
 
-Kernel and FX pass implemented; **mask semantics verified by CPU
-tests** (58 cases under `tests/`, including a hand-written reference
-that calls no repo helper so a shared bug cannot hide). **NOT yet
-run on GPU, no performance numbers yet; GPU verification planned.**
+| | |
+|---|---|
+| Written | Triton kernel (forward and backward), FX pass, benchmark harness |
+| Tested | 58 CPU tests, including a reference written separately from the kernel code |
+| Not yet run | Anything on a GPU, so there are **no speed or memory measurements yet** |
 
-All numeric claims in this README that refer to specific latencies,
-memory numbers, bandwidth or speedups are **analytical** — derived
-from the mask formula and vendor spec sheets — and are marked "not
-yet measured" below. The next milestone is the first hardware run
-via `scripts/gpu_run.sh`; after that, this section will be rewritten
-with the real numbers from `results/<timestamp>/bench_results.csv`.
-
-Written with heavy AI assistance (Claude Code). **Hridam reviewed:**
-TODO. **Hridam verified:** TODO. The repo is a proof-of-work asset
-for outreach to ML systems groups; every claim must be either
-measured on real hardware or explicitly marked unverified. See
-`CLAUDE.md` and `docs/architecture_notes.md` for the honesty rules
-and the current correctness audit; see `docs/eval_plan.md` for the
-exact shapes and win/tie/loss criteria we will measure.
+Every latency, memory or bandwidth figure below is calculated from the mask formula and vendor specifications, not measured. The benchmark plan, including what would count as a loss, is in [`docs/eval_plan.md`](docs/eval_plan.md). Written with heavy AI assistance (Claude Code).
 
 ---
 
@@ -126,8 +116,7 @@ the FX graph nodes:
    repo's own hand-written `StandardAttention` motif.
 2. A second $O(|V|)$ walk for `F.scaled_dot_product_attention`
    call_function nodes with `is_causal=True` and `dropout_p=0`.
-   Added by prompt 003 so models that already use SDPA are also
-   matched; non-causal SDPA is deliberately refused for now because
+   This lets models that already use SDPA match too; non-causal SDPA is deliberately refused for now because
    the kernel can't absorb a dynamic `attn_mask` tensor.
 
 The rewriter installs an `_InjectedTritonAttention` child module on
@@ -246,7 +235,8 @@ for macOS). Local lint-only sanity + the CPU-runnable unit tests
 pass on any OS.
 
 ```bash
-cd ~/graph-kernel-injection
+git clone https://github.com/Hridambiswas/graph-kernel-injection.git
+cd graph-kernel-injection
 python -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 
@@ -294,4 +284,4 @@ print(pretty_print_graph(fused, header="after injection"))
 
 ## License
 
-MIT.
+[MIT](LICENSE)

@@ -1,6 +1,6 @@
 # Architecture notes
 
-Written 2026-10-23 while executing mailbox prompt 001. The repo was written in
+Written 2026-10-23. The repo was written in
 one session on 2026-10-22 on a Mac (no NVIDIA GPU on the host). Nothing in it
 has been executed on GPU yet. These notes describe what the code *claims* to do
 by reading, so later prompts can target real problems rather than guess.

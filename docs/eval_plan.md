@@ -1,8 +1,8 @@
 # Evaluation plan
 
 Committed **before** the first GPU run so results can't shape the plan.
-Prompt 003 step 5. Any deviation at run time must be noted in the
-report under `docs/mailbox/outbox/`, not silently applied.
+Any deviation at run time must be noted in the
+written report, not silently applied.
 
 ## 1. Hardware
 
@@ -138,7 +138,7 @@ dense cost at this shape".
 
 - `env.txt` — hardware / toolchain capture.
 - `01_verify_grads.log`, `02_verify_fwd.log`, `03_benchmark.log` —
-  raw stdout per stage. Never edited after they're written (CLAUDE.md
+  raw stdout per stage. Never edited after they're written (project
   honesty rule).
 - `bench_results.csv` — one row per method.
 - `traces/triton.json` + `traces/eager.json` — Chrome traces, if the
