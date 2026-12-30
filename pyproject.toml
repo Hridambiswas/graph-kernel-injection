@@ -26,6 +26,9 @@ classifiers = [
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
 
+[tool.setuptools]
+py-modules = ["fx_compiler_pass", "sparse_triton_kernel"]
+
 [tool.ruff]
 line-length = 100
 target-version = "py310"
