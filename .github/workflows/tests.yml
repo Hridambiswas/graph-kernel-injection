@@ -1,0 +1,44 @@
+name: Tests
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  cpu:
+    name: CPU tests, Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+
+      # The CPU build of PyTorch comes first, or pip would download the large GPU build.
+      - name: Install
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install . pytest ruff
+
+      - name: Import the installed package from another folder
+        working-directory: /tmp
+        run: python -c "import fx_compiler_pass, sparse_triton_kernel"
+
+      - name: Look for unused imports and undefined names
+        run: ruff check --select F .
+
+      # The kernel itself needs a GPU, so its one test file is skipped here.
+      - name: Run the tests
+        run: python -m pytest tests -v -rs
