@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,7 @@ name = "graph-kernel-injection"
 version = "0.1.0"
 description = "Automated graph-level kernel injection for long-context LLMs — PyTorch FX pass + block-sparse Triton Flash-Attention."
 readme = "README.md"
-license = { text = "MIT" }
+license = "MIT"
 authors = [
     { name = "Hridam Biswas", email = "hridambiswas2005@gmail.com" },
 ]
@@ -21,7 +21,6 @@ keywords = ["ml-compilers", "triton", "flash-attention", "pytorch-fx", "long-con
 classifiers = [
     "Development Status :: 4 - Beta",
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
     "Programming Language :: Python :: 3",
     "Topic :: Scientific/Engineering :: Artificial Intelligence",
 ]
